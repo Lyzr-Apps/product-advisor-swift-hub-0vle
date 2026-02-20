@@ -1,0 +1,32 @@
+{
+  "agent_name": "Product Recommendation Agent",
+  "agent_id": "6998392d07f346cb61eddc61",
+  "description": "Answers customer queries by searching product and service documentation, matches user needs/use cases to the best-fit products, explains feature differences, and provides contextual purchase guidance.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response": "string",
+    "products": [
+      {
+        "name": "string",
+        "features": [
+          "string"
+        ],
+        "fit_reasoning": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "response": "The main recommendation response text",
+    "products": [
+      {
+        "name": "Product name",
+        "features": [
+          "sample string"
+        ],
+        "fit_reasoning": "Why this product fits the user's need"
+      }
+    ]
+  }
+}

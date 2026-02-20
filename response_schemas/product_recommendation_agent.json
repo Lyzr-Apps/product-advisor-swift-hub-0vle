@@ -1,0 +1,63 @@
+{
+  "agent_name": "Product Recommendation Agent",
+  "agent_id": "6998392d07f346cb61eddc61",
+  "description": "Answers customer queries by searching product and service documentation, matches user needs/use cases to the best-fit products, explains feature differences, and provides contextual purchase guidance.",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string",
+            "description": "The main recommendation response text"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "description": "Product name" },
+                "features": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Top features of the product"
+                },
+                "fit_reasoning": { "type": "string", "description": "Why this product fits the user's need" }
+              },
+              "required": ["name", "features", "fit_reasoning"],
+              "additionalProperties": false
+            },
+            "description": "Recommended products list"
+          }
+        },
+        "required": ["response", "products"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "response": "string",
+    "products": [
+      {
+        "name": "string",
+        "features": ["string"],
+        "fit_reasoning": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "response": "Based on your needs for a lightweight laptop with long battery life, here are my top recommendations.",
+    "products": [
+      {
+        "name": "Example Product A",
+        "features": ["Lightweight design", "12-hour battery", "Fast processor"],
+        "fit_reasoning": "This product matches your need for portability and extended battery life."
+      }
+    ]
+  }
+}

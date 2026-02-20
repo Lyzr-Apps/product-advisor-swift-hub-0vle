@@ -1,0 +1,33 @@
+{
+  "agents": [
+    {
+      "agent_id": "6998392d07f346cb61eddc61",
+      "name": "Product Recommendation Agent",
+      "type": "single",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "has_knowledge_base": true,
+      "rag_id": "69983917e12ce168202e73d8",
+      "rag_name": "productknowledgebase8647"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "69983917e12ce168202e73d8",
+      "rag_name": "productknowledgebase8647",
+      "name": "Product Knowledge Base",
+      "description": "Stores product specifications, features, service documentation, pricing details, and comparison data to enable intelligent product recommendations and customer guidance."
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query", "nodeCategory": "input"},
+      {"id": "product_recommendation_agent", "type": "Agent", "label": "Product Recommendation Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Recommendation Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "product_recommendation_agent"},
+      {"source": "product_recommendation_agent", "target": "output_node"}
+    ]
+  }
+}
